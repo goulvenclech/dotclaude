@@ -31,7 +31,7 @@ for name in $NAMES; do
     # jq counts characters, not bytes, for the caps; the budget is in bytes.
     MSG=$(jq -Rrs --arg file "~/${f#"$HOME"/}" --arg hist "attachments/${HIST%.md}-history.md" --argjson bytes "$(wc -c < "$f")" "$LINES"'
       [split("\n")[] | select(startswith("## ")) | .[3:]] as $heads
-      | ($heads - ["Sources", "Git", "Ledgers", "State", "Decisions", "Next steps", "Sessions", "History"]) as $extra
+      | ($heads - ["North star", "Sources", "Git", "Ledgers", "State", "Decisions", "Next steps", "Sessions", "History"]) as $extra
       | ([body("State")[].l] | join("\n") | gsub("^\\s+|\\s+$"; "") | length) as $state
       | [body("Decisions")[] | select((.l | startswith("- ")) and (.l | length) > 200) | .n | tostring] as $dec
       | over("Sessions"; 200) as $ses

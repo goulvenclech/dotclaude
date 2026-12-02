@@ -52,6 +52,8 @@ ledger "$DIR/project-p.md" "short" "a rule" "s1" $'\n## History'
 t "A History section is in the ledger" "$(edit project-p.md)"
 ledger "$DIR/project-p.md" "short" "a rule" "s1" $'\n## Log\n\n- 2026-11-12: done\n\n## 2026-11-12 pass\n'
 t "Sections outside the spec (Log, 2026-11-12 pass)" "$(edit project-p.md)"
+ledger "$DIR/project-p.md" "short" "a rule" "s1" $'\n## North star\n\n- goals\n'
+t none "$(edit project-p.md)"
 
 ledger "$DIR/project-p.md" "short" "a rule" "s1" "$(for i in $(seq 120); do echo "| s$i | $(rep w 140) |"; done)"
 t "bytes (budget 16384)" "$(edit project-p.md)"
