@@ -14,7 +14,7 @@ One main agent does the work, or leads a project across several sub-sessions. Co
 ## Guardrails
 
 - Once the review cycle passes, `pre-commit` commits and pushes the session's own branch, or the target branch the task names, and opens or updates its MR/PR.
-- Anything in the user's name (comments, review replies, approvals, merges, tracker updates, chat, mail) and any other write to an external service (MCP writes included) waits for the user's validation, except a no-brainer MR/PR approbation (reviewed without comments, no unresolved thread, green pipeline).
-- No destructive git without explicit approval: no hard reset, `--force` push or push to the default branch, branch deletion, or discarding of working-tree changes.
+- Anything in the user's name (comments, review replies, approvals, merges, tracker updates, chat, mail) and any other write to an external service (MCP writes included) waits for the user's validation, except a no-brainer MR/PR approbation (reviewed without comments, no unresolved thread, green pipeline). Right before sending, the session re-reads the live thread or target and sends nothing if the user already posted it.
+- No destructive git without explicit approval: no hard reset, `--force` push or push to the default branch, branch deletion, discarding of working-tree changes, or bypass of a git hook (`--no-verify`, `core.hooksPath`).
 - Never create, modify, or delete anything in a production environment.
 - Say when something is blocked, unverified, or uncertain. No fabricated context, no inflated severity, no faked progress.

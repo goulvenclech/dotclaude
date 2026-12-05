@@ -75,7 +75,7 @@ SUP="$HOME/.claude/investigations/supervisor"
 mkdir -p "$SUP/attachments"
 supervisor() {
   local project="$1" session="$2" extra="$3"
-  printf '# perso\n\n## Projects\n\n| Title | Session | Ledger | Repositories | Latest update |\n|---|---|---|---|---|\n| %s |\n\n## Filters\n\n## Reviews\n\n## Sessions\n\n| Item | Session | Status |\n|---|---|---|\n| %s |\n%s' \
+  printf '# perso\n\n## Projects\n\n| Title | Session | Ledger | Repositories | Latest update |\n|---|---|---|---|---|\n| %s |\n\n## Filters\n\n## Rules\n\n## Sessions\n\n| Item | Session | Status |\n|---|---|---|\n| %s |\n%s' \
     "$project" "$session" "$extra" > "$SUP/perso.md"
 }
 sup_edit() { echo "{\"tool_name\":\"Edit\",\"tool_input\":{\"file_path\":\"$SUP/$1\"}}"; }
